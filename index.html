@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Pirámide del Sol en tu mesa · RA</title>
+<meta name="description" content="Maqueta procedural de la Pirámide del Sol de Teotihuacán en realidad aumentada: hoy y en el año 450 d.C.">
+<meta property="og:title" content="La Pirámide del Sol en tu mesa">
+<meta property="og:description" content="Maqueta procedural en realidad aumentada para viajar en el tiempo.">
+<meta property="og:image" content="img/comparativa.jpg">
+<script type="module" src="model-viewer.min.js"></script>
+<style>
+:root{--arena:#f3ede4;--tinta:#1d1a17;--mute:#62584e;--piedra:#776b5e;--estuco:#a32d1c;--carbon:#2f2f2f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--arena);color:var(--tinta);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:clamp(18px,4vw,40px) 18px 48px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tab{border:0;border-radius:999px;padding:12px 18px;font:600 16px/1 inherit;cursor:pointer;background:#e4dacd;color:var(--tinta);min-height:44px}
+.tab[aria-pressed=true]{color:#fff}
+.tab[data-k=hoy][aria-pressed=true]{background:var(--piedra)}
+.tab[data-k=v450][aria-pressed=true]{background:var(--estuco)}
+.tab[data-k=comp][aria-pressed=true]{background:var(--carbon)}
+.tab:focus-visible,.ar:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+model-viewer{display:block;width:100%;height:min(62vh,560px);background:linear-gradient(#f7f2ea,#e2d8ca);border-radius:18px;--poster-color:transparent}
+.ar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);border:0;border-radius:999px;padding:14px 22px;font:700 17px/1 inherit;background:var(--estuco);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18);min-height:48px;white-space:nowrap}
+.nota{font-size:15px;color:var(--mute);margin:10px 0 0}
+#texto{margin:18px 0 0;max-width:62ch}
+h2{font-size:22px;margin:34px 0 8px}
+ol{padding-left:1.2em;margin:0;color:var(--mute)}li{margin:0 0 6px}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0 0}
+.dato{background:#fbf8f3;border-radius:14px;padding:14px 16px}
+.dato b{display:block;font-size:24px}
+footer{margin-top:36px;font-size:14px;color:var(--mute)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <h1>La Pirámide del Sol en tu mesa</h1>
+  <p class="lead">Maqueta procedural de la Pirámide del Sol de Teotihuacán, hecha en Houdini a escala 1:500. Elige una época y, desde un celular, toca <b>Ver en tu espacio</b> para ponerla sobre una mesa.</p>
+
+  <div class="tabs" role="group" aria-label="Época">
+    <button class="tab" data-k="comp" aria-pressed="true">Comparativa</button>
+    <button class="tab" data-k="hoy" aria-pressed="false">Hoy</button>
+    <button class="tab" data-k="v450" aria-pressed="false">Año 450 d.C.</button>
+  </div>
+
+  <model-viewer id="mv"
+    src="models/piramide_sol_comparativa.glb" poster="img/comparativa.jpg"
+    alt="Maqueta 3D de la Pirámide del Sol de Teotihuacán"
+    ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
+    camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="12deg"
+    camera-orbit="30deg 68deg auto" shadow-intensity="1.1" shadow-softness="0.8"
+    environment-image="neutral" exposure="1.05" interaction-prompt="none">
+    <button slot="ar-button" class="ar">Ver en tu espacio (RA)</button>
+  </model-viewer>
+  <p class="nota" id="sinar" hidden>Este navegador no puede abrir la realidad aumentada. Abre la página en un celular Android con ARCore (Chrome) o en un iPhone (Safari).</p>
+  <p id="texto"></p>
+
+  <h2>Dos épocas, un mismo modelo</h2>
+  <div class="datos">
+    <div class="dato"><b>224 m</b>lado de la base (INAH)</div>
+    <div class="dato"><b>64 m</b>altura actual (INAH)</div>
+    <div class="dato"><b>5 → 4</b>cuerpos hoy y en el original</div>
+    <div class="dato"><b>1:500</b>escala de la maqueta</div>
+  </div>
+  <p class="nota">La versión del año 450 d.C. es una interpretación de diseño: el número de cuerpos, el acabado de cal pintado de rojo y el templo de la cima se basan en el INAH; las proporciones de la plataforma adosada, del templo y de la escalinata son estimadas.</p>
+
+  <h2>Si no se abre la realidad aumentada</h2>
+  <ol>
+    <li>En Android, usa Chrome en un teléfono compatible con ARCore y actualiza Servicios de Google Play para RA.</li>
+    <li>En iPhone, abre la página en Safari.</li>
+    <li>Apunta a una superficie con textura y buena luz, y mueve el teléfono despacio.</li>
+  </ol>
+
+  <footer>Proyecto académico · Maestría en Diseño Multimedia, UNITEC · M2. Entornos Virtuales y Realidad Aumentada · 2026.<br>
+  Modelo procedural en Houdini · visor <a href="https://modelviewer.dev/">model-viewer</a> · RA con Scene Viewer (ARCore), WebXR y AR Quick Look.</footer>
+</main>
+<script>
+{
+const M = {
+  comp: { src: "models/piramide_sol_comparativa.glb", poster: "img/comparativa.jpg", texto: "A la izquierda, la pirámide de hoy: piedra expuesta y cinco cuerpos, como quedó tras la reconstrucción de 1905-1907. A la derecha, una interpretación del año 450 d.C.: cuatro cuerpos, estuco rojo y un templo en la cima." },
+  hoy:  { src: "models/piramide_sol_hoy.glb", poster: "img/hoy.jpg", texto: "Hoy: piedra expuesta, cinco cuerpos, la plataforma adosada al frente y un tramo de la Calzada de los Muertos." },
+  v450: { src: "models/piramide_sol_450dc.glb", poster: "img/450dc.jpg", texto: "Año 450 d.C. (interpretación): cuatro cuerpos con aplanado de cal pintado de rojo, escalinata clara, tableros enmarcados en la adosada y un templo en la cima." }
+};
+const mv = document.getElementById("mv");
+const texto = document.getElementById("texto");
+const tabs = document.querySelectorAll(".tab");
+function poner(k) {
+  const m = M[k];
+  mv.poster = m.poster; mv.src = m.src;
+  texto.textContent = m.texto;
+  tabs.forEach(t => t.setAttribute("aria-pressed", String(t.dataset.k === k)));
+  try { history.replaceState(null, "", "#" + k); } catch (e) {}
+}
+tabs.forEach(t => t.addEventListener("click", () => poner(t.dataset.k)));
+const inicial = location.hash.slice(1);
+poner(M[inicial] ? inicial : "comp");
+mv.addEventListener("load", () => { if (!mv.canActivateAR) document.getElementById("sinar").hidden = false; });
+}
+</script>
+</body>
+</html>
